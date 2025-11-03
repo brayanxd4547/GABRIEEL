@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes do Jogo - Levelog</title>
+  <link rel="stylesheet" href="./styles/style.css" />
+  <link rel="stylesheet" href="./styles/detalhes.css" />
+</head>
+
+<body>
+  <div class="containerLeft">
+
+    <!-- Sidebar completa -->
+    <div class="sidebar">
+      <div class="logo">Levelog</div>
+
+      <div class="nav-tree">
+        <div class="nav-icon active">
+          <a href="./index.html" title="Início">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="nav-icon">
+          <a href="./favoritos.html" title="Favoritos">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="nav-icon">
+          <a href="./configuracoes.html" title="Configurações">
+            <svg viewBox="0 0 24 24">
+              <path d="M19.43 12.98l1.77-1.03-1.5-2.6-2.05.35a5.974 5.974 0 00-1.45-.85l-.31-2.18h-3l-.31 2.18c-.53.19-1.03.45-1.45.85l-2.05-.35-1.5 2.6 1.77 1.03c-.05.32-.08.65-.08.98s.03.66.08.98l-1.77 1.03 1.5 2.6 2.05-.35c.42.4.92.66 1.45.85l.31 2.18h3l.31-2.18c.53-.19 1.03-.45 1.45-.85l2.05.35 1.5-2.6-1.77-1.03c.05-.32.08-.65.08-.98s-.03-.66-.08-.98zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5S10.07 8.5 12 8.5s3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="nav-icon">
+          <a href="./usuario.html" title="Perfil do Usuário">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.2c-3 0-9 1.5-9 4.4V22h18v-3.4c0-2.9-6-4.4-9-4.4z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+      <!-- Carrossel -->
+      <section class="carousel-container game-detail-carousel">
+        <div class="carousel-slide active">
+          <img src="./images/game1.jpg" alt="Imagem 1 do jogo" />
+        </div>
+        <div class="carousel-slide">
+          <img src="./images/game2.jpg" alt="Imagem 2 do jogo" />
+        </div>
+        <div class="carousel-slide">
+          <img src="./images/game3.jpg" alt="Imagem 3 do jogo" />
+        </div>
+
+        <button class="carousel-btn prev">❮</button>
+        <button class="carousel-btn next">❯</button>
+      </section>
+
+      <!-- Informações do jogo -->
+      <section class="game-info">
+        <h1 class="game-title">The Witcher 3: Wild Hunt</h1>
+        <div class="game-meta">
+          <span>RPG</span> | <span>CD Projekt Red</span> | <span>2015</span>
+        </div>
+        <p class="game-description">
+          Em um vasto mundo aberto, Geralt de Rívia busca sua filha adotiva enquanto enfrenta monstros e escolhas morais difíceis. 
+          Um clássico moderno de fantasia e aventura.
+        </p>
+      </section>
+
+      <!-- Comentários -->
+      <section class="comments-section">
+        <h2>Comentários</h2>
+
+        <div class="comment-form">
+          <textarea placeholder="Deixe seu comentário..."></textarea>
+          <button class="btn-enviar">Enviar</button>
+        </div>
+
+        <div class="comment">
+          <img src="./images/profile1.jpg" alt="Lucas Gamer" class="comment-avatar">
+          <div class="comment-content">
+            <strong>Lucas Gamer</strong>
+            <p>Jogo incrível! A história é envolvente e o mundo é gigantesco.</p>
+          </div>
+        </div>
+
+        <div class="comment">
+          <img src="./images/profile2.jpg" alt="Ana Paula" class="comment-avatar">
+          <div class="comment-content">
+            <strong>Ana Paula</strong>
+            <p>Um dos melhores RPGs que já joguei. Trilha sonora impecável!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./auth.js"></script>
+  <script src="detalhes.js"></script>
+</body>
+</html>
