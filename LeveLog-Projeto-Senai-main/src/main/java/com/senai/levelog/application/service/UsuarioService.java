@@ -1,6 +1,7 @@
 package com.senai.levelog.application.service;
 
 import com.senai.levelog.application.dto.request.ComentarioRequestDTO;
+import com.senai.levelog.application.dto.request.FavoritarRequestDTO;
 import com.senai.levelog.application.dto.request.UsuarioLoginRequestDTO; // <-- IMPORT
 import com.senai.levelog.application.dto.request.UsuarioRequestDTO;
 import com.senai.levelog.application.dto.response.ComentarioResponseDTO;
@@ -100,6 +101,12 @@ public class UsuarioService {
         ComentarioResponseDTO comentarioRegistrado = comentarioService.registrarComentario(autor, dto);
         autor.listarComentario(comentarioService.procurarComentario(comentarioRegistrado.id()));
         return comentarioRegistrado;
+    }
+
+    public List<Long> favoritarJogo(Long id, FavoritarRequestDTO dto) {
+        Usuario usuario = procurarUsuarioAtivo(id);
+        usuario.favoritarJogo(dto.jogoId());
+        return usuario.getFavoritados();
     }
 
     // Mét0do auxiliar para as requisições

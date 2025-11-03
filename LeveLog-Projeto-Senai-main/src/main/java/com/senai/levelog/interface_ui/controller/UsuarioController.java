@@ -1,6 +1,7 @@
 package com.senai.levelog.interface_ui.controller;
 
 import com.senai.levelog.application.dto.request.ComentarioRequestDTO;
+import com.senai.levelog.application.dto.request.FavoritarRequestDTO;
 import com.senai.levelog.application.dto.request.UsuarioLoginRequestDTO; // <-- IMPORT
 import com.senai.levelog.application.dto.request.UsuarioRequestDTO;
 import com.senai.levelog.application.dto.response.ComentarioResponseDTO;
@@ -72,5 +73,12 @@ public class UsuarioController {
                                                                     @Valid @RequestBody ComentarioRequestDTO dto) {
         return ResponseEntity
                 .ok(service.publicarComentario(id, dto));
+    }
+
+    @PostMapping("/{id}/favoritar")
+    public ResponseEntity<List<Long>> favoritarJogo(@PathVariable Long id,
+                                                    @Valid @RequestBody FavoritarRequestDTO dto) {
+        return ResponseEntity
+                .ok(service.favoritarJogo(id, dto));
     }
 }

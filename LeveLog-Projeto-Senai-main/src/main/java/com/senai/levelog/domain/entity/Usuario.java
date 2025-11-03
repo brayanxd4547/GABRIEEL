@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -34,6 +35,8 @@ public class Usuario {
     @OneToMany(mappedBy = "autor", cascade = CascadeType.ALL)
     private List<Comentario> comentarios;
 
+    private List<Long> favoritados = new ArrayList<>();
+
     // Construtor para usuário removido
     public Usuario() {
         this.nome = "Removido";
@@ -46,5 +49,9 @@ public class Usuario {
 
     public void listarComentario(Comentario comentario) {
         comentarios.add(comentario);
+    }
+
+    public void favoritarJogo(Long jogoId) {
+        favoritados.add(jogoId);
     }
 }
