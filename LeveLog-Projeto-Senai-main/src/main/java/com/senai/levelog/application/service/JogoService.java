@@ -2,18 +2,11 @@ package com.senai.levelog.application.service;
 
 import java.util.List;
 
+import com.senai.levelog.application.dto.rawg.*;
+import com.senai.levelog.application.dto.response.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-
-import com.senai.levelog.application.dto.rawg.ListaDeRAWGGamesDTO;
-import com.senai.levelog.application.dto.rawg.ListaDeRAWGMoviesDTO;
-import com.senai.levelog.application.dto.rawg.ListaDeRAWGScreenshotsDTO;
-import com.senai.levelog.application.dto.rawg.RAWGGameDTO;
-import com.senai.levelog.application.dto.response.ClipeDTO;
-import com.senai.levelog.application.dto.response.ImagemDTO; // Importar o Mono
-import com.senai.levelog.application.dto.response.JogoBuscadoDTO; // Importar o Tuple3 para agrupar os 3 resultados
-import com.senai.levelog.application.dto.response.JogoListadoDTO;
 
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
@@ -47,11 +40,10 @@ public class JogoService {
                 .toList();
     }
 
-    // ===== MÉTODO OTIMIZADO =====
     public JogoBuscadoDTO buscarJogo(Long id) {
-
-        // 1. Criamos o Mono para buscar os detalhes do jogo
-        Mono<RAWGGameDTO> monoGame = rawgWebClient.get()
+        // Mono: busca assíncrona
+        // Mono para buscar os detalhes do jogo
+        Mono<RAWGGameDTO> monoDetails = rawgWebClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/games/{id}")
                         .queryParam("key", apiKey)
@@ -59,7 +51,7 @@ public class JogoService {
                 .retrieve()
                 .bodyToMono(RAWGGameDTO.class);
 
-        // 2. Criamos o Mono para buscar os vídeos (movies)
+        // Mono para buscar os clipes
         Mono<ListaDeRAWGMoviesDTO> monoMovies = rawgWebClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/games/{id}/movies")
@@ -68,7 +60,7 @@ public class JogoService {
                 .retrieve()
                 .bodyToMono(ListaDeRAWGMoviesDTO.class);
 
-        // 3. Criamos o Mono para buscar as screenshots
+        // Mono para buscar as imagens
         Mono<ListaDeRAWGScreenshotsDTO> monoScreenshots = rawgWebClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/games/{id}/screenshots")
@@ -77,22 +69,18 @@ public class JogoService {
                 .retrieve()
                 .bodyToMono(ListaDeRAWGScreenshotsDTO.class);
 
-        // 4. Usamos Mono.zip para executar os 3 Monos em PARALELO
-        //    O .block() agora é chamado APENAS UMA VEZ, no final.
-        Tuple3<RAWGGameDTO, ListaDeRAWGMoviesDTO, ListaDeRAWGScreenshotsDTO> tuple =
-                Mono.zip(monoGame, monoMovies, monoScreenshots).block();
-
-        // 5. Verificamos se o resultado existe e pegamos os dados
-        if (tuple == null) {
+        // Mono.zip executar os 3 Monos em paralelo, chama .block() apenas uma vez
+        Tuple3<RAWGGameDTO, ListaDeRAWGMoviesDTO, ListaDeRAWGScreenshotsDTO> gameTuple =
+                Mono.zip(monoDetails, monoMovies, monoScreenshots).block();
+        if (gameTuple == null) {
             return null;
         }
 
-        RAWGGameDTO gameResponse = tuple.getT1();
-        ListaDeRAWGMoviesDTO moviesResponse = tuple.getT2();
-        ListaDeRAWGScreenshotsDTO screenshotsResponse = tuple.getT3();
+        RAWGGameDTO detailsResponse = gameTuple.getT1();
+        ListaDeRAWGMoviesDTO moviesResponse = gameTuple.getT2();
+        ListaDeRAWGScreenshotsDTO screenshotsResponse = gameTuple.getT3();
 
-        // 6. Convertemos e retornamos o DTO
-        return converterResponseParaJogoBuscadoDTO(gameResponse, moviesResponse, screenshotsResponse);
+        return converterResponseParaJogoBuscadoDTO(detailsResponse, moviesResponse, screenshotsResponse);
     }
 
     private JogoListadoDTO converterResponseParaJogoListadoDTO(RAWGGameDTO rawgGame) {
@@ -119,9 +107,6 @@ public class JogoService {
 
     private JogoBuscadoDTO converterResponseParaJogoBuscadoDTO(RAWGGameDTO rawgGame, ListaDeRAWGMoviesDTO rawgMovies,
                                                                ListaDeRAWGScreenshotsDTO rawgScreenshots) {
-
-        if (rawgGame == null) return null; // Segurança extra
-
         List<String> plataformas = rawgGame.platforms() == null ? List.of() :
                 rawgGame.platforms().stream()
                         .map(p -> p.platform().name())
@@ -140,7 +125,7 @@ public class JogoService {
                                         rawgGame.id(),
                                         m.name(),
                                         m.preview(),
-                                        m.data() != null ? m.data().max() : null // Adiciona verificação de nulidade para m.data()
+                                        m.data() != null ? m.data().max() : null
                                 )
                         )
                         .toList();
@@ -159,20 +144,18 @@ public class JogoService {
                         )
                         .toList();
 
-        // --- ALTERAÇÕES AQUI ---
         return new JogoBuscadoDTO(
                 rawgGame.id(),
                 rawgGame.name(),
                 rawgGame.released(),
                 rawgGame.rating(),
                 rawgGame.background_image(),
-                rawgGame.description(), // <-- PASSE A DESCRIÇÃO AQUI
+                rawgGame.description(),
                 plataformas,
                 lojas,
                 clipes,
                 imagens,
-                // Busca comentários reais ao invés de uma lista vazia
-                comentarioService.listarComentariosPorJogo(rawgGame.id()) // <-- ALTERE ESTA LINHA (para Passo 3)
+                comentarioService.listarComentariosPorJogo(rawgGame.id())
         );
     }
 }

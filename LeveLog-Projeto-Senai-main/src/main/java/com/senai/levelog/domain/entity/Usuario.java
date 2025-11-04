@@ -32,10 +32,11 @@ public class Usuario {
     @Column(nullable = false)
     private Boolean ativo;
 
+    @Column(nullable = false)
+    private List<Long> favoritados;
+
     @OneToMany(mappedBy = "autor", cascade = CascadeType.ALL)
     private List<Comentario> comentarios;
-
-    private List<Long> favoritados = new ArrayList<>();
 
     // Construtor para usuário removido
     public Usuario() {
@@ -44,7 +45,8 @@ public class Usuario {
         this.senha = "removido";
         this.imagemURL = "https://cdn-icons-png.flaticon.com/512/12225/12225935.png";
         this.ativo = false;
-        this.comentarios = List.of();
+        this.favoritados = new ArrayList<>();
+        this.comentarios = new ArrayList<>();
     }
 
     public void listarComentario(Comentario comentario) {

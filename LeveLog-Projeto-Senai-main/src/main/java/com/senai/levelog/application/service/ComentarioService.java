@@ -37,7 +37,6 @@ public class ComentarioService {
                 .toList();
     }
 
-    // --- ADICIONE ESTE MÉTODO ---
     @Transactional(readOnly = true)
     public List<ComentarioResponseDTO> listarComentariosPorJogo(Long jogoId) {
         return repository.findAllByJogoIdAndAtivoTrue(jogoId)
@@ -45,7 +44,6 @@ public class ComentarioService {
                 .map(ComentarioResponseDTO::fromEntity)
                 .toList();
     }
-    // --- FIM DO NOVO MÉTODO ---
 
     @Transactional(readOnly = true)
     public ComentarioResponseDTO buscarComentario(Long id) {

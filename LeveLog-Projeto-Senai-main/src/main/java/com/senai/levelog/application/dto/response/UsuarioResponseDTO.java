@@ -10,6 +10,7 @@ public record UsuarioResponseDTO(
         String email,
         String senha,
         String imagemURL,
+        List<Long> favoritados,
         List<ComentarioResponseDTO> comentarios
 ) {
     public static UsuarioResponseDTO fromEntity(Usuario usuario) {
@@ -19,6 +20,7 @@ public record UsuarioResponseDTO(
                 usuario.getEmail(),
                 usuario.getSenha(),
                 usuario.getImagemURL(),
+                usuario.getFavoritados(),
                 usuario.getComentarios()
                         .stream()
                         .map(ComentarioResponseDTO::fromEntity)

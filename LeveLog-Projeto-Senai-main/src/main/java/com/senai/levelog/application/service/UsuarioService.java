@@ -37,7 +37,6 @@ public class UsuarioService {
         return UsuarioResponseDTO.fromEntity(novoUsuario);
     }
 
-    // --- NOVO MÉTODO DE LOGIN ---
     @Transactional(readOnly = true)
     public UsuarioResponseDTO loginUsuario(UsuarioLoginRequestDTO dto) throws LoginException {
         Usuario usuario = repository.findByEmailAndAtivoTrue(dto.email())
@@ -50,7 +49,6 @@ public class UsuarioService {
 
         return UsuarioResponseDTO.fromEntity(usuario);
     }
-    // --- FIM DO NOVO MÉTODO ---
 
     // READ
     @Transactional(readOnly = true)
@@ -96,6 +94,7 @@ public class UsuarioService {
         repository.save(usuario);
     }
 
+    @Transactional
     public ComentarioResponseDTO publicarComentario(Long id, ComentarioRequestDTO dto) {
         Usuario autor = procurarUsuarioAtivo(id);
         ComentarioResponseDTO comentarioRegistrado = comentarioService.registrarComentario(autor, dto);
@@ -103,6 +102,7 @@ public class UsuarioService {
         return comentarioRegistrado;
     }
 
+    @Transactional
     public List<Long> favoritarJogo(Long id, FavoritarRequestDTO dto) {
         Usuario usuario = procurarUsuarioAtivo(id);
         usuario.favoritarJogo(dto.jogoId());

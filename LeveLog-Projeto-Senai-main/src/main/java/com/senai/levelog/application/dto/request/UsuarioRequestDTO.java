@@ -18,6 +18,7 @@ public record UsuarioRequestDTO(
                 .senha(senha)
                 .imagemURL(imagemURL)
                 .ativo(true)
+                .favoritados(List.of())
                 .comentarios(List.of())
                 .build();
     }

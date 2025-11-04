@@ -30,7 +30,6 @@ public class UsuarioController {
                 .body(service.registrarUsuario(dto));
     }
 
-    // --- NOVO ENDPOINT DE LOGIN ---
     @PostMapping("/login")
     public ResponseEntity<UsuarioResponseDTO> loginUsuario(@Valid @RequestBody UsuarioLoginRequestDTO dto) {
         try {
@@ -39,7 +38,6 @@ public class UsuarioController {
             return ResponseEntity.status(401).build(); // 401 Unauthorized
         }
     }
-    // --- FIM DO NOVO ENDPOINT ---
 
     @GetMapping
     public ResponseEntity<List<UsuarioResponseDTO>> listarTodosOsUsuarios() {

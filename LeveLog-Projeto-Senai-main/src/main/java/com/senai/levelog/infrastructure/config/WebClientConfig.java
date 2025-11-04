@@ -20,7 +20,6 @@ public class WebClientConfig {
 
     @Bean
     public WebClient rawgWebClient() {
-
         HttpClient httpClient = HttpClient.create()
                 .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 30000)
                 .responseTimeout(Duration.ofMillis(30000))
