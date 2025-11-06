@@ -175,3 +175,17 @@
   font-size: 0.9rem;
   color: var(--white-60);
 }
+/* Botão de Favorito */
+.favorito-btn {
+    background: none;
+    border: none;
+    font-size: 2rem; /* Tamanho do ícone */
+    color: #ff0000; /* Cor do coração (vermelho) */
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Opcional: Efeito hover */
+.favorito-btn:hover {
+    transform: scale(1.1);
+}

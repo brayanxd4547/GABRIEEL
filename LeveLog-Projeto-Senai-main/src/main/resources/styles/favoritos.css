@@ -1,0 +1,70 @@
+/* ========================================
+   FAVORITOS (Adicione no seu style.css)
+   ======================================== */
+
+/* Define o contêiner do card */
+.favorite-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden; /* Importante para o hover e para a imagem */
+    transition: all var(--transition-normal);
+    border: 1px solid var(--white-05);
+    cursor: pointer;
+}
+
+/* --- ESTA É A REGRA MAIS IMPORTANTE --- */
+.favorite-card img {
+    width: 100%; /* Faz a imagem ocupar a largura do card */
+    height: 180px; /* DEFINE UMA ALTURA FIXA */
+    object-fit: cover; /* Impede que a imagem distorça/estoure. Ela vai preencher o espaço e cortar o excesso */
+    transition: transform var(--transition-slow);
+}
+
+.favorite-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-red);
+}
+
+.favorite-card:hover img {
+    transform: scale(1.05); /* Efeito de zoom no hover */
+}
+
+/* O resto do CSS que você já tinha */
+.fav-info {
+    padding: 20px;
+}
+
+.fav-info h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--white);
+    /* Adicione isso para nomes longos */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fav-info p {
+    font-size: 14px;
+    color: var(--white-60);
+    margin-bottom: 15px;
+}
+
+.remove-btn {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all var(--transition-normal);
+}
+
+.remove-btn:hover {
+    background: var(--danger);
+    color: var(--white);
+    transform: translateY(-2px);
+}

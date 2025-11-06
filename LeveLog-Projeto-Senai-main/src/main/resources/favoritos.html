@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Favoritos</title>
-    <link rel="stylesheet" href="./styles/style.css"></head>
+    <link rel="stylesheet" href="./styles/style.css" />
+  <link rel="stylesheet" href="./styles/favoritos.css" />
+</head>
 <body>
     <div class="container">
-        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="logo">LeveLog</div>
             <div class="nav-tree">
@@ -23,124 +24,22 @@
             </div>
         </aside>
 
-        <!-- Conteúdo principal -->
         <main class="main-content">
             <header class="header">
-                <h1>Seus Favoritos </h1>
+                <h1>Seus Favoritos</h1>
                 <div class="search-bar">
-                    <input type="text" placeholder="Buscar jogo favorito...">
+                    <input type="text" placeholder="Buscar jogo favorito..." id="search-favoritos" disabled>
                     <span class="search-icon"></span>
                 </div>
             </header>
 
-            <!-- Cards de Favoritos -->
             <section class="favorites-grid">
-                <div class="favorite-card">
-                    <img src="assets/images/halloLogo.svg" alt="Hollow Knight">
-                    <div class="fav-info">
-                        <h3>Hollow Knight</h3>
-                        <p>Metroidvania</p>
-                        <button class="remove-btn">Remover</button>
-                    </div>
-                </div>
-
-                <div class="favorite-card">
-                    <img src="assets/images/LEAGUE OF LEGENDS 1.svg" alt="League of Legends">
-                    <div class="fav-info">
-                        <h3>League of Legends</h3>
-                        <p>MOBA</p>
-                        <button class="remove-btn">Remover</button>
-                    </div>
-                </div>
-
-                <div class="favorite-card">
-                    <img src="assets/images/celesteLogo.svg" alt="Celeste">
-                    <div class="fav-info">
-                        <h3>Celeste</h3>
-                        <p>Plataforma</p>
-                        <button class="remove-btn">Remover</button>
-                    </div>
-                </div>
-            </section>
+                </section>
         </main>
     </div>
 
-    <script src="script.js"></script>
     <script src="./auth.js"></script>
+    <script src="favoritos.js"></script>
 
-    <style>
-
-        
-/* ========================================
-   FAVORITOS
-   ======================================== */
-.favorites-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 25px;
-    margin-top: 30px;
-}
-
-.favorite-card {
-    background: var(--bg-card);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    transition: all var(--transition-normal);
-    border: 1px solid var(--white-05);
-    cursor: pointer;
-}
-
-.favorite-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--primary-red);
-}
-
-.favorite-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    transition: transform var(--transition-slow);
-}
-
-.favorite-card:hover img {
-    transform: scale(1.05);
-}
-
-.fav-info {
-    padding: 20px;
-}
-
-.fav-info h3 {
-    font-size: 18px;
-    margin-bottom: 8px;
-    color: var(--white);
-}
-
-.fav-info p {
-    font-size: 14px;
-    color: var(--white-60);
-    margin-bottom: 15px;
-}
-
-.remove-btn {
-    width: 100%;
-    padding: 10px;
-    background: transparent;
-    border: 1px solid var(--danger);
-    color: var(--danger);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    font-weight: 600;
-    transition: all var(--transition-normal);
-}
-
-.remove-btn:hover {
-    background: var(--danger);
-    color: var(--white);
-    transform: translateY(-2px);
-}
-
-    </style>
-</body>
+    </body>
 </html>
