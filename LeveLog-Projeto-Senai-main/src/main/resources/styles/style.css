@@ -107,7 +107,7 @@ body {
   width: 50px;
   align-items: center;
   justify-content: center;
-  height: 230px;
+  height: 130px;
   border-radius: 8px;
   background: var(--gradient-pink);
 }
@@ -281,11 +281,6 @@ width: 100%;
   /* === LINHAS CORRIGIDAS ABAIXO === */
  background-size: cover;      /* Garante que a imagem cobre o espaço (sem esticar) */
  background-position: center; /* Centraliza a imagem antes de cortar */
-}
-
-.game-preview:hover {
-  transform: translateY(-10px);
-  box-shadow: var(--shadow-lg);
 }
 
 /*

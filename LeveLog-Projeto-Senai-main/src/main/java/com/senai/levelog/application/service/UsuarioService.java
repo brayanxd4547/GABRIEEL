@@ -109,6 +109,12 @@ public class UsuarioService {
         return usuario.getFavoritados();
     }
 
+    @Transactional(readOnly = true)
+    public List<Long> listarTodosOsFavoritdadosDoUsuario(Long id) {
+        Usuario usuario = procurarUsuarioAtivo(id);
+        return usuario.getFavoritados();
+    }
+
     // Mét0do auxiliar para as requisições
     private Usuario procurarUsuarioAtivo(Long id) {
         return repository

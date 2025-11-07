@@ -79,4 +79,10 @@ public class UsuarioController {
         return ResponseEntity
                 .ok(service.favoritarJogo(id, dto));
     }
+
+    @GetMapping("/{id}/favoritados")
+    public ResponseEntity<List<Long>> listarTodosOsFavoritdadosDoUsuario(Long id) {
+        return ResponseEntity
+                .ok(service.listarTodosOsFavoritdadosDoUsuario(id)); // status code: 200 (encontrado com êxito)
+    }
 }

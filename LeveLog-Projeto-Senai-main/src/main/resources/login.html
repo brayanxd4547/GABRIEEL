@@ -33,10 +33,9 @@
 
         .forms-container {
             position: absolute;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.8s ease-in-out;
             display: flex;
+             width: 850px;
+            height: 500px;
         }
 
         .form-box {
@@ -179,29 +178,31 @@
         <button id="toggleButton">Cadastrar</button>
     </div>
 
-    <!-- Formulários -->
-    <div class="forms-container">
-        <!-- Login -->
-        <div class="form-box login-box">
-            <h2>Entrar</h2>
-            <form id="loginForm">
-                <input type="email" id="loginEmail" placeholder="Email" required />
-                <input type="password" id="loginSenha" placeholder="Senha" required />
-                <button type="submit">Entrar</button>
-            </form>
-        </div>
 
-        <!-- Cadastro -->
-        <div class="form-box register-box">
-            <h2>Criar Conta</h2>
-            <form id="registerForm">
-                <input type="text" id="regNome" placeholder="Nome de usuário" required />
-                <input type="email" id="regEmail" placeholder="Email" required />
-                <input type="password" id="regSenha" placeholder="Senha" required />
-                <input type="url" id="regImagem" placeholder="URL da Imagem (opcional)" />
-                <button type="submit">Cadastrar</button>
-            </form>
-        </div>
+</div>
+
+<!-- Formulários -->
+<div class="forms-container">
+    <!-- Cadastro -->
+    <div class="form-box register-box">
+        <h2>Criar Conta</h2>
+        <form id="registerForm">
+            <input type="text" id="regNome" placeholder="Nome de usuário" required />
+            <input type="email" id="regEmail" placeholder="Email" required />
+            <input type="password" id="regSenha" placeholder="Senha" required />
+            <input type="url" id="regImagem" placeholder="URL da Imagem (opcional)" />
+            <button type="submit">Cadastrar</button>
+        </form>
+    </div>
+
+    <!-- Login -->
+    <div class="form-box login-box">
+        <h2>Entrar</h2>
+        <form id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Email" required />
+            <input type="password" id="loginSenha" placeholder="Senha" required />
+            <button type="submit">Entrar</button>
+        </form>
     </div>
 </div>
 
@@ -303,7 +304,7 @@
         }
     });
 
-    // --- NOVO: CONVERTE BOTÕES EM SUBMIT ---
+
     // Isso é necessário para os listeners 'submit' funcionarem
     loginForm.querySelector('button').type = 'submit';
     registerForm.querySelector('button').type = 'submit';

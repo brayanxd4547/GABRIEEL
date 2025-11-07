@@ -101,10 +101,22 @@ function setupCommentForm(gameId) {
             return;
         }
 
-        const userLogged = JSON.parse(localStorage.getItem('userLogged'));
-        if (!userLogged) {
+        const userId = localStorage.getItem('userId');
+        if (!userId) {
             alert('Você precisa estar logado para comentar.');
             window.location.href = 'login.html';
+            return;
+        }
+
+        // Busca o usuário no backend
+        let usuario;
+        try {
+            const response = await fetch(`http://localhost:8080/api/usuario/${userId}`);
+            if (!response.ok) throw new Error("Usuário não encontrado");
+            usuario = await response.json();
+        } catch (error) {
+            alert("Erro ao buscar dados do usuário.");
+            console.error(error);
             return;
         }
 
@@ -113,17 +125,15 @@ function setupCommentForm(gameId) {
             texto: texto
         };
 
+        // Envia o comentário usando o ID do usuário
         try {
-            const response = await fetch(`http://localhost:8080/api/usuario/${userLogged.id}/comentar`, {
+            const response = await fetch(`http://localhost:8080/api/usuario/${usuario.id}/comentar`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(comentarioDTO)
             });
 
-            if (!response.ok) {
-                throw new Error('Falha ao publicar comentário.');
-            }
-
+            if (!response.ok) throw new Error('Falha ao publicar comentário.');
             alert('Comentário publicado!');
             location.reload();
 
